@@ -793,9 +793,7 @@ class MainActivity : AppCompatActivity() {
             put("canvasEnabled", canvasViEnabled)
         }.toString()
         val cacheJson = escapeForJsEval(translateManager.getInitialCacheJson())
-        val bootCall =
-            "$translatorJsSource
-window.__HV_TR__ && window.__HV_TR__.init($configJson, $cacheJson);"
+        val bootCall = "$translatorJsSource\nwindow.__HV_TR__ && window.__HV_TR__.init($configJson, $cacheJson);"
         evalJs(bootCall)
     }
 
@@ -819,8 +817,8 @@ window.__HV_TR__ && window.__HV_TR__.init($configJson, $cacheJson);"
 
     private fun escapeForJsEval(json: String): String {
         return json
-            .replace(" ", "\u2028")
-            .replace(" ", "\u2029")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029")
     }
 
     inner class TranslateBridge {

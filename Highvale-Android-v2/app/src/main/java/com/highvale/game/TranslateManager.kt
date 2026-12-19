@@ -20,9 +20,7 @@ class TranslateManager(context: Context) {
         private const val KEY_CACHE_JSON = "entries"
         private const val MAX_CACHE_ENTRIES = 4500
         private const val BATCH_MAX_CHARS = 1400
-        private const val SEPARATOR = "
-‖HV‖
-"
+        private const val SEPARATOR = "\n‖HV‖\n"
 
         // Từ điển game tinh gọn: ngắn gọn, chuẩn thuật ngữ game, không làm vỡ nút/HUD
         private val COMPACT_GLOSSARY: Map<String, String> = mapOf(
@@ -460,7 +458,7 @@ class TranslateManager(context: Context) {
         val joined = chunk.joinToString(SEPARATOR)
         val joinedVi = requestGoogleTranslate(joined)
         if (joinedVi != null) {
-            val parts = joinedVi.split(Regex("\s*‖\s*HV\s*‖\s*", RegexOption.IGNORE_CASE))
+            val parts = joinedVi.split(Regex("\\s*‖\\s*HV\\s*‖\\s*", RegexOption.IGNORE_CASE))
             if (parts.size == chunk.size) {
                 for (i in chunk.indices) {
                     val v = parts[i].trim()
